@@ -1,6 +1,7 @@
 name: Hello
 
-push:
+on:
+  push:
     branches: [main]
     paths-ignore:
       - "**.md"
@@ -9,7 +10,6 @@ push:
     paths-ignore:
       - "**.md"
   workflow_dispatch:
-
 jobs:
   say-hello: #first job
     runs-on: ubuntu-latest # runner
