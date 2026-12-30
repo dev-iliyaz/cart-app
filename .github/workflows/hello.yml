@@ -33,3 +33,11 @@ jobs:
         with:
           name: newfile
           path: newfile.txt
+  read-file:
+    needs: create-file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: newfile
+      - run: cat newfile.txt
