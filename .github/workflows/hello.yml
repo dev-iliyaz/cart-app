@@ -23,3 +23,13 @@ jobs:
 
       - name: Say Hello
         run: echo "Hello, World! This pipeline is triggered by ${{github.actor}} Hello, ${{vars.GREETING}}!"
+  create-file: #second job
+    needs: say-hello
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a file
+        run: echo "This is a new file created by Vishvesh" > newfile.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: newfile
+          path: newfile.txt
